@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mari Pyari Maaa</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background: linear-gradient(to bottom, #ffe6e6, #ffe6f2); /* soft loving gradient */
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            color: #b30059;
+            overflow: hidden;
+        }
+
+        h1, h2, h3, p {
+            margin: 10px;
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        h1 {
+            font-size: 3rem;
+        }
+        h2 {
+            font-size: 2rem;
+            font-weight: normal;
+        }
+        h3 {
+            font-size: 1.5rem;
+            font-weight: normal;
+        }
+        p {
+            font-size: 1.2rem;
+            max-width: 500px;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Heart animation */
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff1a75;
+            transform: rotate(45deg);
+            animation: floatUp 5s linear infinite;
+        }
+        .heart:before,
+        .heart:after {
+            content: "";
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: #ff1a75;
+            border-radius: 50%;
+        }
+        .heart:before {
+            top: -10px;
+            left: 0;
+        }
+        .heart:after {
+            left: 10px;
+            top: 0;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-600px) rotate(45deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Mari Pyari Maaa</h1>
+    <h2>I love you Mari Maaa</h2>
+    <h3>From Rishita and Devang</h3>
+    <p>You are the best in the world. You are very strong and our biggest support system. Your love makes our world brighter every day. We are so lucky to have you. You make everything better with your care and smile.</p>
+    <p>Gujarati: તમે અમારી દુનિયાની સૌથી પ્રિય અને મજબૂત માતા છો.</p>
+
+    <!-- Soft background music from internet -->
+    <audio autoplay loop>
+        <source src="https://files.fesliyanstudios.com/playlists/jazz-relaxing-124.mp3" type="audio/mpeg">
+        Your browser does not support audio.
+    </audio>
+
+    <!-- Hearts container -->
+    <script>
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+            heart.style.width = (10 + Math.random() * 20) + 'px';
+            heart.style.height = heart.style.width;
+            document.body.appendChild(heart);
+
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+
+        setInterval(createHeart, 300);
+    </script>
+
+</body>
+</html>
